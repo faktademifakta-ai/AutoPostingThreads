@@ -1,0 +1,10 @@
+{
+  "name": "itsalineworld-threads-autopost",
+  "version": "1.0.0",
+  "description": "Script mandiri auto-post + auto-reply link Shopee Affiliate via Meta Threads API resmi (0% usage AI harian).",
+  "type": "module",
+  "scripts": {
+    "dry-run": "node post-threads.mjs --dry-run",
+    "post": "node post-threads.mjs"
+  }
+}

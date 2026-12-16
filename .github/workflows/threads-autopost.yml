@@ -1,0 +1,37 @@
+name: itsalineworld Threads Auto-Post
+
+on:
+  schedule:
+    # Jalan otomatis 2x sehari (09:00 WIB = 02:00 UTC, 19:00 WIB = 12:00 UTC)
+    - cron: "0 2,12 * * *"
+  workflow_dispatch: # Bisa juga dijalankan manual kapan saja lewat tombol "Run workflow"
+
+permissions:
+  contents: write
+
+jobs:
+  post-to-threads:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Publish 1 post READY + Auto-Reply Link
+        env:
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          REPLY_DELAY_MS: "20000"
+        run: node post-threads.mjs
+
+      - name: Simpan status POSTED & link report kembali ke repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add produk.csv report-links.txt
+          git diff --staged --quiet || git commit -m "chore: update produk.csv & report-links.txt"
+          git push
