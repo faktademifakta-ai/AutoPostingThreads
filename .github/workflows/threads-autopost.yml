@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -33,5 +35,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add produk.csv report-links.txt
-          git diff --staged --quiet || git commit -m "chore: update produk.csv & report-links.txt"
-          git push
+          git diff --staged --quiet || (git commit -m "chore: update produk.csv & report-links.txt" && git pull --rebase origin main && git push)
